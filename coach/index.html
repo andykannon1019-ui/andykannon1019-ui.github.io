@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面接コーチ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0; --surface: #fff; --text: #17171b; --muted: #6c6c75; --line: #e3e1da;
+    --accent: #ff4d2e; --good: #18a058; --warn: #e5a000; --bad: #e0393e; --blue: #2e6bff; --chip: #efede7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101013; --surface: #19191e; --text: #f1f0ec; --muted: #a2a2ac; --line: #2b2b33;
+      --accent: #ff6a4f; --good: #3cc47c; --warn: #f0b429; --bad: #ff5a5f; --blue: #6b94ff; --chip: #24242b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101013; --surface: #19191e; --text: #f1f0ec; --muted: #a2a2ac; --line: #2b2b33;
+    --accent: #ff6a4f; --good: #3cc47c; --warn: #f0b429; --bad: #ff5a5f; --blue: #6b94ff; --chip: #24242b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Inter", "Noto Sans JP", sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-weight: 800; }
+  .logo span { color: var(--accent); }
+  .badge-phase { font-size: 12px; color: var(--muted); background: var(--chip); padding: 4px 10px; border-radius: 999px; }
+  button {
+    font: inherit; cursor: pointer; border: none; border-radius: 12px; padding: 14px 26px; font-weight: 700;
+    background: var(--accent); color: #fff; font-size: 16px;
+  }
+  button.ghost { background: var(--chip); color: var(--text); }
+  button:disabled { opacity: .5; cursor: default; }
+  .hidden { display: none !important; }
+
+  /* Intro */
+  .intro { padding: 72px 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .intro h1 { font-family: "Noto Sans JP"; font-weight: 900; font-size: clamp(32px, 5.5vw, 56px); line-height: 1.3; margin-bottom: 20px; }
+  .intro h1 em { font-style: normal; color: var(--accent); }
+  .intro p { color: var(--muted); margin-bottom: 28px; }
+  .checks { display: grid; gap: 12px; }
+  .check { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; }
+  .check .ic { font-size: 24px; }
+  .check b { display: block; }
+  .check small { color: var(--muted); }
+  .privacy { margin-top: 18px; font-size: 13px; color: var(--muted); }
+  .opt { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 14px; }
+  #loadMsg { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+  /* Practice */
+  .practice { padding: 28px 0 48px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+  .stage { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 4/3; }
+  .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .overlay-msg {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff;
+    background: rgba(0,0,0,.45); font-size: 22px; font-weight: 700; padding: 20px;
+  }
+  .overlay-msg small { display: block; font-size: 14px; font-weight: 400; opacity: .85; }
+  .rec { position: absolute; top: 14px; left: 14px; background: rgba(0,0,0,.55); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .rec::before { content: "●"; color: #ff4d4d; margin-right: 6px; }
+  .toast {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: rgba(20,20,24,.85); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: 15px; font-weight: 600;
+    transition: opacity .3s; white-space: nowrap;
+  }
+  .caption { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; min-height: 52px; font-size: 14px; color: var(--muted); }
+  .side { display: grid; gap: 16px; align-content: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  .qlabel { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .1em; }
+  .qtext { font-family: "Noto Sans JP"; font-size: 20px; font-weight: 700; line-height: 1.5; margin: 6px 0 14px; }
+  .timer { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); }
+  .timer b { font-size: 28px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .tbar { height: 6px; background: var(--chip); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .tbar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+  .qbtns { display: flex; gap: 10px; margin-top: 16px; }
+  .qbtns button { flex: 1; padding: 12px; font-size: 14px; }
+  .meter { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .meter:last-child { border-bottom: none; }
+  .meter .name { font-size: 14px; font-weight: 600; }
+  .meter .state { font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .s-good { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
+  .s-warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+  .s-bad { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+  .s-none { background: var(--chip); color: var(--muted); }
+
+  /* Report */
+  .report { padding: 40px 0 72px; }
+  .report h2 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+  .report .sub { color: var(--muted); margin-bottom: 28px; }
+  .score-row { display: grid; grid-template-columns: 240px 1fr; gap: 24px; margin-bottom: 24px; }
+  .total { text-align: center; display: grid; place-items: center; }
+  .total .big { font-size: 72px; font-weight: 800; line-height: 1; }
+  .total .big small { font-size: 22px; color: var(--muted); }
+  .total .rank { margin-top: 10px; font-weight: 700; }
+  .bars { display: grid; gap: 14px; }
+  .bar .head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .bar .track { height: 10px; background: var(--chip); border-radius: 5px; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; border-radius: 5px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .card h3 { font-size: 16px; margin-bottom: 12px; }
+  .advice li { list-style: none; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .advice li:last-child { border-bottom: none; }
+  .events { max-height: 280px; overflow: auto; font-size: 14px; }
+  .events div { display: grid; grid-template-columns: 56px 1fr; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .events span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  #timeline { width: 100%; height: 120px; display: block; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat { background: var(--chip); border-radius: 12px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; }
+  .stat small { color: var(--muted); font-size: 12px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .wrap { padding: 0 16px; }
+    .intro, .practice, .score-row, .grid2 { grid-template-columns: 1fr; }
+    .intro { padding: 40px 0; gap: 28px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">面接コーチ<span>.</span></div>
+    <div class="badge-phase">Phase 1：からだの分析</div>
+  </div>
+</header>
+
+<!-- ① はじめに -->
+<main id="intro" class="wrap intro">
+  <div>
+    <h1>面接の<em>「伝わり方」</em>を、<br>AIが見える化する。</h1>
+    <p>カメラに向かって面接の質問に答えるだけ。目線・姿勢・体の揺れ・手の癖・話し方を分析して、練習のたびに振り返りレポートを出します。</p>
+    <label class="opt"><input type="checkbox" id="useSpeech" checked> 話し方も分析する（「えー」の回数・話すスピード）</label>
+    <button id="startBtn">カメラを起動して始める</button>
+    <div id="loadMsg"></div>
+    <p class="privacy">🔒 カメラの映像はこのパソコンの中だけで解析し、外部には送信しません。<br>※話し方の分析をオンにすると、文字起こしのために音声がブラウザ（Chrome）の音声認識サービスに送られます。</p>
+  </div>
+  <div class="checks">
+    <div class="check"><div class="ic">👀</div><div><b>目線</b><small>面接官（カメラ）を見て話せているか</small></div></div>
+    <div class="check"><div class="ic">🧍</div><div><b>姿勢</b><small>猫背になっていないか、体が傾いていないか</small></div></div>
+    <div class="check"><div class="ic">〰️</div><div><b>体の揺れ</b><small>そわそわ動いていないか</small></div></div>
+    <div class="check"><div class="ic">✋</div><div><b>手の癖</b><small>顔や髪を触っていないか</small></div></div>
+    <div class="check"><div class="ic">🗣</div><div><b>話し方</b><small>「えー」「あのー」の回数、話すスピード</small></div></div>
+  </div>
+</main>
+
+<!-- ② 練習 -->
+<main id="practice" class="wrap practice hidden">
+  <div>
+    <div class="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="rec hidden" id="recBadge">00:00</div>
+      <div class="overlay-msg" id="calib">準備中…</div>
+      <div class="toast" id="toast" style="opacity:0"></div>
+    </div>
+    <div class="caption" id="caption">ここにあなたの話した内容が表示されます</div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <div class="qlabel" id="qNum">QUESTION 1</div>
+      <div class="qtext" id="qText">—</div>
+      <div class="timer"><span>回答時間（目安60秒）</span><b id="qTime">0:00</b></div>
+      <div class="tbar"><i id="qBar"></i></div>
+      <div class="qbtns">
+        <button class="ghost" id="nextBtn" disabled>次の質問へ</button>
+        <button id="endBtn" disabled>終了してレポート</button>
+      </div>
+    </div>
+    <div class="card" id="meters">
+      <div class="meter"><span>👀</span><span class="name">目線</span><span class="state s-none" id="m-gaze">—</span></div>
+      <div class="meter"><span>🧍</span><span class="name">姿勢</span><span class="state s-none" id="m-posture">—</span></div>
+      <div class="meter"><span>〰️</span><span class="name">体の揺れ</span><span class="state s-none" id="m-sway">—</span></div>
+      <div class="meter"><span>✋</span><span class="name">手の癖</span><span class="state s-none" id="m-hand">—</span></div>
+      <div class="meter"><span>🗣</span><span class="name">話し方</span><span class="state s-none" id="m-speech">—</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- ③ レポート -->
+<main id="report" class="wrap report hidden">
+  <h2>振り返りレポート</h2>
+  <div class="sub" id="rSub"></div>
+
+  <div class="score-row">
+    <div class="card total">
+      <div>
+        <div class="big" id="rTotal">0<small>点</small></div>
+        <div class="rank" id="rRank"></div>
+      </div>
+    </div>
+    <div class="card bars" id="rBars"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <h3>時間ごとの様子</h3>
+    <canvas id="timeline"></canvas>
+    <div class="legend">
+      <span><i style="background:var(--bad)"></i>目線が外れた</span>
+      <span><i style="background:var(--warn)"></i>姿勢がくずれた</span>
+      <span><i style="background:var(--blue)"></i>体が揺れた</span>
+      <span><i style="background:var(--accent)"></i>顔を触った</span>
+      <span>｜ 縦線 ＝ 質問の切り替え</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>💡 次の練習で意識すること</h3>
+      <ul class="advice" id="rAdvice"></ul>
+    </div>
+    <div class="card">
+      <h3>📋 気になった瞬間</h3>
+      <div class="events" id="rEvents"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
+    <h3>📊 数字で見る</h3>
+    <div class="stats" id="rStats"></div>
+  </div>
+
+  <div class="actions">
+    <button id="againBtn">もう一度練習する</button>
+  </div>
+</main>
+
+<script type="module">
+const MP_BASE = window.MP_BASE || "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODEL_BASE = window.MODEL_BASE || "https://storage.googleapis.com/mediapipe-models";
+
+const QUESTIONS = [
+  "1分程度で自己紹介をお願いします。",
+  "学生時代に一番力を入れて取り組んだことは何ですか？",
+  "これまでにテクノロジーを使って作ったものについて教えてください。",
+  "その制作で一番苦労したことと、どう乗り越えたかを教えてください。",
+  "あなたの強みと、それが表れたエピソードを教えてください。",
+  "あなたの弱みは何ですか？ どう向き合っていますか？",
+  "このインターンに応募した理由を教えてください。",
+  "チームで意見がぶつかったとき、あなたはどう動きますか？",
+  "最近気になったテクノロジーやサービスは何ですか？ その理由も教えてください。",
+  "10年後、どんな仕事をしていたいですか？",
+];
+const FILLERS = ["えーと", "えっと", "えー", "あのー", "あの", "そのー", "まあ", "なんか", "うーん"];
+
+const $ = (id) => document.getElementById(id);
+const video = $("video"), overlay = $("overlay"), octx = overlay.getContext("2d");
+
+let vision, faceLm, poseLm;
+let running = false, calibrating = false, practicing = false;
+let base = null;               // キャリブレーション基準値
+let calibSamples = [];
+let startTime = 0, lastFrame = 0, qStart = 0;
+let qOrder = [], qIndex = 0, qMarks = [];
+let recog = null, speechOn = false, transcript = "", interim = "";
+
+// 計測データ
+const S = {};
+function resetStats() {
+  Object.assign(S, {
+    total: 0, gazeOk: 0, postureOk: 0, swayOk: 0, faceSeen: 0, poseSeen: 0,
+    faceTouches: 0, events: [], timeline: [], qDurations: [],
+  });
+}
+const flags = {
+  gaze: { bad: false, since: 0, logged: false },
+  posture: { bad: false, since: 0, logged: false },
+  sway: { bad: false, since: 0, logged: false },
+  touch: { bad: false, since: 0, logged: false },
+};
+let swayBuf = [];
+
+// ---------- 読み込み ----------
+async function loadModels() {
+  const { FilesetResolver, FaceLandmarker, PoseLandmarker } = await import(MP_BASE + "/vision_bundle.mjs");
+  vision = await FilesetResolver.forVisionTasks(MP_BASE + "/wasm");
+  const mk = async (delegate) => {
+    faceLm = await FaceLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: MODEL_BASE + "/face_landmarker/face_landmarker/float16/1/face_landmarker.task", delegate },
+      runningMode: "VIDEO", numFaces: 1,
+    });
+    poseLm = await PoseLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: MODEL_BASE + "/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate },
+      runningMode: "VIDEO", numPoses: 1,
+    });
+  };
+  try { await mk("GPU"); } catch (e) { console.warn("GPU不可、CPUで実行", e); await mk("CPU"); }
+}
+
+$("startBtn").onclick = async () => {
+  $("startBtn").disabled = true;
+  $("loadMsg").textContent = "カメラとAIモデルを準備しています…（初回は10秒ほどかかります）";
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 960, height: 720, facingMode: "user" }, audio: false });
+    video.srcObject = stream;
+    await video.play();
+    await loadModels();
+  } catch (e) {
+    console.error(e);
+    $("loadMsg").textContent = "⚠️ 起動できませんでした：" + (e.name === "NotAllowedError" ? "カメラの使用を許可してください。" : e.message);
+    $("startBtn").disabled = false;
+    return;
+  }
+  speechOn = $("useSpeech").checked && ("webkitSpeechRecognition" in window || "SpeechRecognition" in window);
+  if (!speechOn) $("m-speech").textContent = "オフ";
+  $("intro").classList.add("hidden");
+  $("practice").classList.remove("hidden");
+  startCalibration();
+  if (!running) { running = true; requestAnimationFrame(loop); }
+};
+
+// ---------- キャリブレーション ----------
+let calibTimer;
+function startCalibration() {
+  resetStats();
+  clearTimeout(calibTimer);
+  calibTimer = setTimeout(() => {
+    if (calibrating && calibSamples.length < 10) $("calib").innerHTML = "顔と両肩が映っていません<small>カメラから少し離れて、顔と両肩が画面に入るようにしてください</small>";
+  }, 6000);
+  base = null; calibSamples = []; calibrating = true; practicing = false;
+  $("calib").classList.remove("hidden");
+  $("calib").innerHTML = "背すじを伸ばして、カメラをまっすぐ見てください<small>あなたの「良い姿勢」を3秒間で覚えます</small>";
+  $("nextBtn").disabled = true; $("endBtn").disabled = true;
+  $("qText").textContent = "準備中…";
+}
+
+function finishCalibration() {
+  const avg = (k) => calibSamples.map(s => s[k]).filter(v => v != null).reduce((a, b, _, arr) => a + b / arr.length, 0);
+  base = { yaw: avg("yaw"), pitch: avg("pitch"), iris: avg("iris"), neck: avg("neck"), tilt: avg("tilt") };
+  calibrating = false;
+  $("calib").classList.add("hidden");
+  beginPractice();
+}
+
+function beginPractice() {
+  practicing = true;
+  startTime = performance.now();
+  qOrder = shuffle([...QUESTIONS.keys()]);
+  qIndex = 0; qMarks = [];
+  showQuestion();
+  $("nextBtn").disabled = false; $("endBtn").disabled = false;
+  $("recBadge").classList.remove("hidden");
+  transcript = ""; interim = "";
+  if (speechOn) startSpeech();
+}
+
+function showQuestion() {
+  qStart = performance.now();
+  qMarks.push((qStart - startTime) / 1000);
+  $("qNum").textContent = `QUESTION ${qIndex + 1}`;
+  $("qText").textContent = QUESTIONS[qOrder[qIndex % qOrder.length]];
+}
+
+$("nextBtn").onclick = () => {
+  S.qDurations.push((performance.now() - qStart) / 1000);
+  qIndex++;
+  showQuestion();
+};
+$("endBtn").onclick = () => endPractice();
+$("againBtn").onclick = () => {
+  $("report").classList.add("hidden");
+  $("practice").classList.remove("hidden");
+  startCalibration();
+};
+
+// ---------- メインループ ----------
+let frameNo = 0, lastFace = null, lastPose = null;
+function loop(now) {
+  if (!running) return;
+  if (video.readyState >= 2 && faceLm && poseLm) {
+    if (overlay.width !== video.videoWidth) { overlay.width = video.videoWidth; overlay.height = video.videoHeight; }
+    frameNo++;
+    // 負荷を下げるため、顔と体を交互に解析
+    if (frameNo % 2 === 0) lastFace = faceLm.detectForVideo(video, now);
+    else lastPose = poseLm.detectForVideo(video, now);
+    const m = measure(lastFace, lastPose);
+    draw(lastFace, lastPose, m);
+    const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.2) : 0;
+    lastFrame = now;
+    if (calibrating) {
+      if (m.yaw != null && m.neck != null) calibSamples.push(m);
+      if (calibSamples.length > 45) finishCalibration();
+    } else if (practicing) {
+      update(m, dt, now);
+    }
+  }
+  requestAnimationFrame(loop);
+}
+
+const P = (lm, i) => lm[i];
+function measure(face, pose) {
+  const m = { yaw: null, pitch: null, iris: null, neck: null, tilt: null, midX: null, sw: null, touch: false };
+  const f = face?.faceLandmarks?.[0];
+  if (f) {
+    const L = P(f, 234), R = P(f, 454), nose = P(f, 1), top = P(f, 10), chin = P(f, 152);
+    const w = Math.hypot(R.x - L.x, R.y - L.y);
+    m.yaw = ((nose.x - (L.x + R.x) / 2) / w);
+    m.pitch = (nose.y - top.y) / (chin.y - top.y);
+    if (f.length > 473) {
+      const irisPos = (c, a, b) => (P(f, c).x - P(f, a).x) / (P(f, b).x - P(f, a).x);
+      m.iris = (irisPos(468, 33, 133) + irisPos(473, 362, 263)) / 2;
+    }
+  }
+  const p = pose?.landmarks?.[0];
+  if (p) {
+    const ls = P(p, 11), rs = P(p, 12), n = P(p, 0);
+    if (ls.visibility > 0.5 && rs.visibility > 0.5) {
+      const sw = Math.hypot(ls.x - rs.x, ls.y - rs.y);
+      const midY = (ls.y + rs.y) / 2;
+      m.sw = sw;
+      m.midX = (ls.x + rs.x) / 2;
+      m.neck = (midY - n.y) / sw;
+      m.tilt = Math.atan2(ls.y - rs.y, ls.x - rs.x) * 180 / Math.PI;
+      if (m.tilt > 90) m.tilt -= 180; if (m.tilt < -90) m.tilt += 180;
+      for (const wi of [15, 16, 19, 20]) {
+        const wr = P(p, wi);
+        if (wr.visibility > 0.5 && Math.hypot(wr.x - n.x, wr.y - n.y) < sw * 0.45) m.touch = true;
+      }
+    }
+  }
+  return m;
+}
+
+function judge(m) {
+  const r = { gaze: null, posture: null, sway: null, touch: null };
+  if (m.yaw != null && base) {
+    const dy = Math.abs(m.yaw - base.yaw), dp = m.pitch - base.pitch;
+    const di = m.iris != null && base.iris ? Math.abs(m.iris - base.iris) : 0;
+    r.gaze = !(dy > 0.12 || dp > 0.06 || dp < -0.07 || di > 0.12);
+    r.gazeDown = dp > 0.06;
+  }
+  if (m.neck != null && base) {
+    const slouch = m.neck < base.neck * 0.82;
+    const tilted = Math.abs(m.tilt - base.tilt) > 7;
+    r.posture = !(slouch || tilted);
+    r.postureWhy = slouch ? "猫背" : tilted ? "傾き" : "";
+    swayBuf.push(m.midX / m.sw);
+    if (swayBuf.length > 40) swayBuf.shift();
+    if (swayBuf.length > 20) {
+      const mean = swayBuf.reduce((a, b) => a + b) / swayBuf.length;
+      const sd = Math.sqrt(swayBuf.reduce((a, b) => a + (b - mean) ** 2, 0) / swayBuf.length);
+      r.sway = sd < 0.06;
+    }
+    r.touch = m.touch;
+  }
+  return r;
+}
+
+const LABELS = {
+  gaze: ["目線が外れています", "目線が外れた"],
+  posture: ["姿勢がくずれています", "姿勢がくずれた"],
+  sway: ["体が揺れています", "体が揺れていた"],
+  touch: ["顔を触っています", "顔を触った"],
+};
+
+function update(m, dt, now) {
+  const t = (now - startTime) / 1000;
+  const r = judge(m);
+  S.total += dt;
+  if (r.gaze != null) { S.faceSeen += dt; if (r.gaze) S.gazeOk += dt; }
+  if (r.posture != null) { S.poseSeen += dt; if (r.posture) S.postureOk += dt; }
+  if (r.sway != null && r.sway) S.swayOk += dt;
+
+  const bad = { gaze: r.gaze === false, posture: r.posture === false, sway: r.sway === false, touch: r.touch === true };
+  for (const k of Object.keys(flags)) {
+    const fl = flags[k];
+    if (bad[k] && !fl.bad) { fl.bad = true; fl.since = t; fl.logged = false; }
+    if (!bad[k]) fl.bad = false;
+    const hold = k === "touch" ? 0.6 : 1.5;
+    if (fl.bad && !fl.logged && t - fl.since > hold) {
+      fl.logged = true;
+      let msg = LABELS[k][1];
+      if (k === "gaze" && r.gazeDown) msg = "目線が下がった";
+      if (k === "posture" && r.postureWhy) msg = r.postureWhy === "猫背" ? "猫背になった" : "体が傾いた";
+      if (k === "touch") S.faceTouches++;
+      S.events.push({ t: fl.since, k, msg, q: qIndex });
+      toast(k === "touch" ? "✋ 顔を触っています" : "⚠️ " + (k === "gaze" && r.gazeDown ? "目線が下がっています" : LABELS[k][0]));
+    }
+  }
+  if (S.timeline.length === 0 || t - S.timeline[S.timeline.length - 1].t > 0.25) {
+    S.timeline.push({ t, ...bad });
+  }
+
+  setMeter("m-gaze", r.gaze, r.gaze ? "OK" : r.gazeDown ? "下を向いている" : "外れている");
+  setMeter("m-posture", r.posture, r.posture ? "OK" : (r.postureWhy || "くずれ"));
+  setMeter("m-sway", r.sway, r.sway ? "安定" : "揺れている");
+  setMeter("m-hand", r.touch == null ? null : !r.touch, r.touch ? "顔を触っている" : "OK", true);
+
+  const qt = (now - qStart) / 1000;
+  $("qTime").textContent = fmt(qt);
+  const bar = $("qBar");
+  bar.style.width = Math.min(qt / 90 * 100, 100) + "%";
+  bar.style.background = qt < 60 ? "var(--good)" : qt < 90 ? "var(--warn)" : "var(--bad)";
+  $("recBadge").textContent = fmt(t);
+
+  if (speechOn) {
+    const s = speechStats(t);
+    if (s.chars > 20) {
+      const ok = s.cpm >= 250 && s.cpm <= 400 && s.fillerRate < 4;
+      $("m-speech").className = "state " + (ok ? "s-good" : "s-warn");
+      $("m-speech").textContent = s.cpm > 400 ? "早口ぎみ" : s.cpm < 250 ? "ゆっくりめ" : s.fillerRate >= 4 ? "「えー」が多い" : "OK";
+    }
+  }
+}
+
+function setMeter(id, ok, text, hideNoneText) {
+  const el = $(id);
+  if (ok == null) { el.className = "state s-none"; el.textContent = "検出できません"; return; }
+  el.className = "state " + (ok ? "s-good" : "s-bad");
+  el.textContent = text;
+}
+
+let toastTimer;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg; el.style.opacity = 1;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.style.opacity = 0), 1800);
+}
+
+// ---------- 描画 ----------
+const POSE_LINES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[15,19],[16,20]];
+function draw(face, pose, m) {
+  const W = overlay.width, H = overlay.height;
+  octx.clearRect(0, 0, W, H);
+  const p = pose?.landmarks?.[0];
+  if (p) {
+    octx.lineWidth = 4; octx.strokeStyle = "rgba(255,255,255,.75)";
+    for (const [a, b] of POSE_LINES) {
+      if (p[a].visibility < .5 || p[b].visibility < .5) continue;
+      octx.beginPath(); octx.moveTo(p[a].x * W, p[a].y * H); octx.lineTo(p[b].x * W, p[b].y * H); octx.stroke();
+    }
+    for (const i of [11, 12, 13, 14, 15, 16]) {
+      if (p[i].visibility < .5) continue;
+      octx.fillStyle = (i === 15 || i === 16) && m.touch ? "#ff4d2e" : "#fff";
+      octx.beginPath(); octx.arc(p[i].x * W, p[i].y * H, 6, 0, Math.PI * 2); octx.fill();
+    }
+  }
+  const f = face?.faceLandmarks?.[0];
+  if (f) {
+    octx.fillStyle = "rgba(120,200,255,.55)";
+    for (let i = 0; i < f.length; i += 6) { octx.fillRect(f[i].x * W - 1, f[i].y * H - 1, 2, 2); }
+    if (f.length > 473) {
+      octx.fillStyle = "#4df0ff";
+      for (const i of [468, 473]) { octx.beginPath(); octx.arc(f[i].x * W, f[i].y * H, 4, 0, Math.PI * 2); octx.fill(); }
+    }
+  }
+}
+
+// ---------- 音声 ----------
+function startSpeech() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recog = new SR();
+  recog.lang = "ja-JP"; recog.continuous = true; recog.interimResults = true;
+  recog.onresult = (e) => {
+    interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const tx = e.results[i][0].transcript;
+      if (e.results[i].isFinal) transcript += tx + "　"; else interim += tx;
+    }
+    const all = (transcript + interim).slice(-120);
+    $("caption").textContent = all || "…";
+  };
+  recog.onend = () => { if (practicing) try { recog.start(); } catch {} };
+  recog.onerror = (e) => { if (e.error === "not-allowed") { speechOn = false; $("m-speech").textContent = "マイク不可"; } };
+  try { recog.start(); } catch {}
+}
+function speechStats(t) {
+  const text = transcript + interim;
+  const chars = text.replace(/[\s　、。]/g, "").length;
+  let fillers = 0;
+  const found = {};
+  let rest = text;
+  for (const w of FILLERS) {
+    const n = rest.split(w).length - 1;
+    if (n) { found[w] = n; fillers += n; rest = rest.split(w).join(""); }
+  }
+  const min = Math.max(t / 60, 0.1);
+  return { chars, cpm: Math.round(chars / min), fillers, found, fillerRate: fillers / min };
+}
+
+// ---------- レポート ----------
+function endPractice() {
+  practicing = false;
+  if (recog) try { recog.stop(); } catch {}
+  S.qDurations.push((performance.now() - qStart) / 1000);
+  $("practice").classList.add("hidden");
+  $("report").classList.remove("hidden");
+  $("recBadge").classList.add("hidden");
+  renderReport();
+  window.scrollTo(0, 0);
+}
+
+function renderReport() {
+  const pct = (a, b) => b > 0 ? Math.round(a / b * 100) : null;
+  const gaze = pct(S.gazeOk, S.faceSeen);
+  const posture = pct(S.postureOk, S.poseSeen);
+  const sway = pct(S.swayOk, S.poseSeen);
+  const mins = Math.max(S.total / 60, 1);
+  const hand = Math.max(0, 100 - Math.round(S.faceTouches / mins * 15));
+  const sp = speechOn ? speechStats(S.total) : null;
+  let speech = null;
+  if (sp && sp.chars > 20) {
+    const speedPen = sp.cpm > 400 ? (sp.cpm - 400) / 3 : sp.cpm < 250 ? (250 - sp.cpm) / 3 : 0;
+    speech = Math.max(0, Math.round(100 - sp.fillerRate * 6 - speedPen));
+  }
+  const items = [
+    ["👀 目線", gaze], ["🧍 姿勢", posture], ["〰️ 体の安定", sway], ["✋ 手の癖", hand], ["🗣 話し方", speech],
+  ].filter(x => x[1] != null);
+  const total = items.length ? Math.round(items.reduce((a, b) => a + b[1], 0) / items.length) : 0;
+
+  $("rSub").textContent = `練習時間 ${fmt(S.total)} ／ 質問数 ${S.qDurations.length}問`;
+  $("rTotal").innerHTML = `${total}<small>点</small>`;
+  $("rRank").textContent = total >= 85 ? "🎉 本番でも自信を持って大丈夫" : total >= 70 ? "👍 いい感じ。あと一歩" : total >= 50 ? "💪 伸びしろたっぷり" : "🌱 まずは1つずつ直していこう";
+  $("rBars").innerHTML = items.map(([n, v]) => {
+    const c = v >= 80 ? "var(--good)" : v >= 60 ? "var(--warn)" : "var(--bad)";
+    return `<div class="bar"><div class="head"><span>${n}</span><span>${v}</span></div><div class="track"><i style="width:${v}%;background:${c}"></i></div></div>`;
+  }).join("");
+
+  // アドバイス
+  const adv = [];
+  const downCount = S.events.filter(e => e.msg === "目線が下がった").length;
+  if (gaze != null && gaze < 80) adv.push(downCount >= 2 ? `👀 目線が下がる場面が${downCount}回ありました。考えるときに下を向く癖かもしれません。視線をカメラの少し上に置いて考えるのがおすすめです。` : `👀 目線がカメラから外れる時間が${100 - gaze}%ありました。カメラのすぐ横に付箋を貼り、そこを面接官の目だと思って話してみましょう。`);
+  if (posture != null && posture < 80) {
+    const sl = S.events.filter(e => e.msg === "猫背になった").length, tl = S.events.filter(e => e.msg === "体が傾いた").length;
+    adv.push(sl >= tl ? `🧍 話しているうちに猫背になる場面が${sl}回ありました。椅子に深く座り、頭のてっぺんを糸で吊られているイメージを持ちましょう。` : `🧍 体が左右に傾く場面が${tl}回ありました。両足を床につけ、体重を左右均等にかけてみましょう。`);
+  }
+  if (sway != null && sway < 80) adv.push("〰️ 体が揺れている時間が長めでした。緊張のサインに見えやすいので、両手を膝の上かテーブルに軽く置いて、上半身を固定してみましょう。");
+  if (S.faceTouches >= 1) adv.push(`✋ 顔や髪を${S.faceTouches}回触っていました。無意識の癖なので、手は膝の上で軽く組むと決めておくと防げます。`);
+  if (sp && sp.chars > 20) {
+    if (sp.fillerRate >= 4) {
+      const top = Object.entries(sp.found).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w, n]) => `「${w}」${n}回`).join("、");
+      adv.push(`🗣 つなぎ言葉が多めでした（${top}）。言葉に詰まったら「えー」の代わりに一瞬黙るほうが、落ち着いて見えます。`);
+    }
+    if (sp.cpm > 400) adv.push(`🗣 話すスピードが1分あたり約${sp.cpm}文字で、少し早口です。1分あたり300文字前後が聞き取りやすい目安です。`);
+    if (sp.cpm < 250) adv.push(`🗣 話すスピードが1分あたり約${sp.cpm}文字で、ゆっくりめです。沈黙が長い場合は、結論から話し始めるとテンポが良くなります。`);
+  }
+  const longQ = S.qDurations.filter(d => d > 90).length;
+  if (longQ) adv.push(`⏱ 90秒を超えた回答が${longQ}問ありました。まず結論を一言で言い、そのあと理由とエピソードを話すと短くまとまります。`);
+  if (!adv.length) adv.push("✨ 大きな癖は見つかりませんでした。次は質問数を増やしたり、難しい質問で練習したりしてみましょう。");
+  $("rAdvice").innerHTML = adv.map(a => `<li>${a}</li>`).join("");
+
+  $("rEvents").innerHTML = S.events.length
+    ? S.events.map(e => `<div><span>${fmt(e.t)}</span>Q${e.q + 1}：${e.msg}</div>`).join("")
+    : `<div><span>—</span>気になる瞬間はありませんでした</div>`;
+
+  const stats = [
+    [fmt(S.total), "練習時間"],
+    [S.qDurations.length + "問", "答えた質問"],
+    [fmt(S.qDurations.reduce((a, b) => a + b, 0) / Math.max(S.qDurations.length, 1)), "1問あたりの平均時間"],
+    [S.faceTouches + "回", "顔を触った回数"],
+  ];
+  if (sp && sp.chars > 20) stats.push([sp.cpm + "字", "1分あたりの文字数"], [sp.fillers + "回", "「えー」などの回数"]);
+  $("rStats").innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
+
+  drawTimeline();
+  saveHistory({ date: new Date().toISOString(), total, gaze, posture, sway, hand, speech, secs: Math.round(S.total) });
+}
+
+function drawTimeline() {
+  const c = $("timeline"), dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth, H = c.clientHeight;
+  c.width = W * dpr; c.height = H * dpr;
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  const css = getComputedStyle(document.documentElement);
+  const col = (v) => css.getPropertyValue(v).trim();
+  const rows = [["gaze", "目線", "--bad"], ["posture", "姿勢", "--warn"], ["sway", "揺れ", "--blue"], ["touch", "手", "--accent"]];
+  const left = 40, rh = (H - 20) / rows.length, T = Math.max(S.total, 1);
+  g.font = "12px sans-serif"; g.textBaseline = "middle";
+  rows.forEach(([k, name, v], i) => {
+    const y = i * rh;
+    g.fillStyle = col("--chip"); g.fillRect(left, y + 4, W - left, rh - 8);
+    g.fillStyle = col("--muted"); g.fillText(name, 0, y + rh / 2);
+    g.fillStyle = col(v);
+    for (let j = 0; j < S.timeline.length; j++) {
+      const p = S.timeline[j]; if (!p[k]) continue;
+      const nx = S.timeline[j + 1]?.t ?? p.t + 0.25;
+      g.fillRect(left + p.t / T * (W - left), y + 4, Math.max((nx - p.t) / T * (W - left), 1), rh - 8);
+    }
+  });
+  g.strokeStyle = col("--text"); g.globalAlpha = .35;
+  qMarks.forEach((qt, i) => { const x = left + qt / T * (W - left); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H - 18); g.stroke(); });
+  g.globalAlpha = 1; g.fillStyle = col("--muted");
+  g.fillText("0:00", left, H - 8); g.textAlign = "right"; g.fillText(fmt(T), W, H - 8);
+}
+
+function saveHistory(entry) {
+  try {
+    const h = JSON.parse(localStorage.getItem("coach-history") || "[]");
+    h.push(entry); localStorage.setItem("coach-history", JSON.stringify(h.slice(-100)));
+  } catch {}
+}
+
+// 動作確認用
+window.__coach = { finishCalibration, endPractice, S };
+
+function fmt(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio｜あなたの名前</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --text: #16161a;
+    --muted: #6b6b74;
+    --line: #e4e2dc;
+    --accent: #ff4d2e;
+    --accent-2: #2e6bff;
+    --chip: #f0eee8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111114;
+      --surface: #1a1a1f;
+      --text: #f2f1ee;
+      --muted: #a3a3ad;
+      --line: #2c2c33;
+      --accent: #ff6a4f;
+      --accent-2: #6b94ff;
+      --chip: #24242b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .logo { font-weight: 800; letter-spacing: .02em; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 24px; list-style: none; font-size: 14px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .2em; color: var(--accent); text-transform: uppercase; }
+  .hero h1 {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900; line-height: 1.25; margin: 16px 0 24px;
+    letter-spacing: -.01em;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { max-width: 600px; color: var(--muted); font-size: 17px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .tag { background: var(--chip); padding: 6px 14px; border-radius: 999px; font-size: 13px; }
+
+  /* Section */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: 32px; font-weight: 800; }
+  .sec-head span { color: var(--muted); font-size: 14px; }
+
+  /* Works */
+  .work {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 20px; padding: 28px; margin-bottom: 28px;
+  }
+  .thumb {
+    aspect-ratio: 16 / 10; border-radius: 14px;
+    display: grid; place-items: center; text-align: center;
+    color: #fff; font-weight: 700; font-size: 15px; position: relative; overflow: hidden;
+  }
+  .thumb .big { font-size: 56px; display: block; line-height: 1.2; }
+  .thumb small { display: block; font-weight: 400; opacity: .85; font-size: 12px; margin-top: 6px; }
+  .t1 { background: linear-gradient(135deg, #ff4d2e, #ff9a3c); }
+  .t2 { background: linear-gradient(135deg, #2e6bff, #7b4dff); }
+  .t3 { background: repeating-linear-gradient(45deg, var(--chip), var(--chip) 12px, var(--surface) 12px, var(--surface) 24px); color: var(--muted); border: 2px dashed var(--line); }
+  .num { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: .1em; }
+  .work h3 { font-family: "Noto Sans JP", sans-serif; font-size: 24px; font-weight: 700; line-height: 1.4; margin: 6px 0 4px; }
+  .catch { color: var(--muted); margin-bottom: 18px; }
+  dl { display: grid; gap: 12px; }
+  dt { font-size: 12px; font-weight: 700; color: var(--accent-2); letter-spacing: .08em; }
+  dd { font-size: 15px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .stack span { font-size: 12px; border: 1px solid var(--line); padding: 3px 10px; border-radius: 6px; color: var(--muted); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
+  .avatar { width: 200px; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-size: 13px; }
+  .about h3 { font-size: 22px; margin-bottom: 4px; }
+  .about .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+  /* Links */
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .links a {
+    text-decoration: none; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 14px;
+  }
+  .links a:hover { border-color: var(--accent); }
+  footer { padding: 40px 0; color: var(--muted); font-size: 12px; text-align: center; border-top: 1px solid var(--line); }
+
+  .note {
+    background: #fff6d6; color: #5c4a00; border: 1px solid #f0d97a;
+    font-size: 13px; padding: 10px 16px; text-align: center;
+  }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    nav ul { gap: 14px; font-size: 13px; }
+    .hero { padding: 56px 0 48px; }
+    .work { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+    .about { grid-template-columns: 1fr; }
+    .avatar { width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="note">これはサンプルです。【 】の部分は、あなたの情報に置き換わります。</div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">YOUR NAME<span>.</span></div>
+    <ul>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#links">Links</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Portfolio</div>
+    <h1>からだと言葉を、<br><em>テクノロジー</em>でつなぐ。</h1>
+    <p>【一言プロフィール】人の動きをとらえる技術と、AIによる言葉の自動化に取り組んでいます。「難しい技術を、誰でも楽しめる体験にする」ことがテーマです。</p>
+    <div class="tags">
+      <span class="tag">モーションキャプチャー</span>
+      <span class="tag">ゲーム制作</span>
+      <span class="tag">生成AI</span>
+      <span class="tag">ローカライズ</span>
+    </div>
+  </div>
+</header>
+
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head"><h2>Works</h2><span>つくったもの</span></div>
+
+    <article class="work">
+      <div class="thumb t1"><div><span class="big">🕹️</span>ここに写真・動画<small>プレイ中の様子など</small></div></div>
+      <div>
+        <div class="num">01 — 大学研究室</div>
+        <h3>体を動かして遊ぶ<br>モーションキャプチャーゲーム</h3>
+        <p class="catch">コントローラーはいらない。あなたの体が、そのままコントローラーになる。</p>
+        <dl>
+          <div><dt>どんなもの？</dt><dd>【例】カメラやセンサーで体の動きを読み取り、その動きでキャラクターを操作するゲームです。</dd></div>
+          <div><dt>なぜ作った？</dt><dd>【あなたの動機をここに】</dd></div>
+          <div><dt>担当したこと</dt><dd>【例】企画、動きの判定プログラム、ゲームデザイン</dd></div>
+        </dl>
+        <div class="stack"><span>【使用技術】</span><span>Unity</span><span>Motion Capture</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb t2"><div><span class="big">🌏</span>ここに画面キャプチャ<small>ツールの操作画面など</small></div></div>
+      <div>
+        <div class="num">02 — 東京大学 松尾研究所 AI起業プログラム</div>
+        <h3>ゲームのバグ探しと翻訳を<br>自動化するAI</h3>
+        <p class="catch">人が何百時間もかけていた作業を、AIが肩代わりする。</p>
+        <dl>
+          <div><dt>どんなもの？</dt><dd>【例】ゲームを世界中で発売するときに必要な「バグのチェック」と「各国語への翻訳（ローカライズ）」を、AIで自動化する仕組みです。</dd></div>
+          <div><dt>なぜ作った？</dt><dd>【あなたの動機をここに】</dd></div>
+          <div><dt>担当したこと</dt><dd>【例】課題発見、AIの設計、事業プランの作成</dd></div>
+        </dl>
+        <div class="stack"><span>【使用技術】</span><span>Python</span><span>LLM</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="thumb t3"><div><span class="big">🎤</span>開発中<small>AI面接練習コーチ</small></div></div>
+      <div>
+        <div class="num">03 — 個人制作（開発中）</div>
+        <h3>体の動きまで見てくれる<br>AI面接練習コーチ</h3>
+        <p class="catch">面接の「伝わり方」を、AIが見える化する。</p>
+        <dl>
+          <div><dt>どんなもの？</dt><dd>カメラに向かって面接の質問に答えると、目線・姿勢・体の揺れ・手の癖・話し方を分析して、振り返りレポートを出すWebアプリです。</dd></div>
+          <div><dt>なぜ作った？</dt><dd>【あなたの動機をここに】</dd></div>
+        </dl>
+        <div class="stack"><span>MediaPipe</span><span>JavaScript</span><span>音声認識</span></div>
+        <div class="links" style="margin-top:18px"><a href="coach/">実際に試してみる ↗</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2><span>わたしについて</span></div>
+    <div class="about">
+      <div class="avatar">写真 or イラスト</div>
+      <div>
+        <h3>【あなたの名前】</h3>
+        <div class="sub">【〇〇大学 〇〇学部 〇年】</div>
+        <p>【自己紹介文】ここには、興味があること、大事にしている考え方、これから挑戦したいことなどを書きます。専門外の人にも伝わる言葉で、3〜5行くらいが読みやすい長さです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <div class="sec-head"><h2>Links</h2><span>リンク</span></div>
+    <div class="links">
+      <a href="#">GitHub ↗</a>
+      <a href="#">X / Instagram ↗</a>
+      <a href="#">作品の動画 ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 YOUR NAME</footer>
+
+</body>
+</html>
