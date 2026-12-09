@@ -88,6 +88,14 @@
   }
   .thumb .big { font-size: 56px; display: block; line-height: 1.2; }
   .thumb small { display: block; font-weight: 400; opacity: .85; font-size: 12px; margin-top: 6px; }
+  .thumb:has(img) { aspect-ratio: auto; }
+  .thumb img { width: 100%; height: auto; display: block; }
+  .thumb:has(img) { background: #000; }
+  .sub-img { width: 100%; border-radius: 10px; margin-top: 12px; display: block; border: 1px solid var(--line); }
+  .h3sub { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+  .pts { padding-left: 1.2em; display: grid; gap: 6px; }
+  .pts li { font-size: 14.5px; }
+  .work dd b { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 22%, transparent) 62%); }
   .t1 { background: linear-gradient(135deg, #ff4d2e, #ff9a3c); }
   .t2 { background: linear-gradient(135deg, #2e6bff, #7b4dff); }
   .t3 { background: repeating-linear-gradient(45deg, var(--chip), var(--chip) 12px, var(--surface) 12px, var(--surface) 24px); color: var(--muted); border: 2px dashed var(--line); }
@@ -149,8 +157,9 @@
   <div class="wrap">
     <div class="eyebrow">Portfolio</div>
     <h1>からだと言葉を、<br><em>テクノロジー</em>でつなぐ。</h1>
-    <p>【一言プロフィール】人の動きをとらえる技術と、AIによる言葉の自動化に取り組んでいます。「難しい技術を、誰でも楽しめる体験にする」ことがテーマです。</p>
+    <p>体の動きで遊ぶゲームと、ゲームの多言語対応を助けるAIをつくってきました。「難しい技術を、誰でも楽しめる体験にする」ことがテーマです。</p>
     <div class="tags">
+      <span class="tag">早稲田大学 人間科学部</span>
       <span class="tag">モーションキャプチャー</span>
       <span class="tag">ゲーム制作</span>
       <span class="tag">生成AI</span>
@@ -164,32 +173,50 @@
     <div class="sec-head"><h2>Works</h2><span>つくったもの</span></div>
 
     <article class="work">
-      <div class="thumb t1"><div><span class="big">🕹️</span>ここに写真・動画<small>プレイ中の様子など</small></div></div>
       <div>
-        <div class="num">01 — 大学研究室</div>
-        <h3>体を動かして遊ぶ<br>モーションキャプチャーゲーム</h3>
-        <p class="catch">コントローラーはいらない。あなたの体が、そのままコントローラーになる。</p>
+        <div class="thumb"><img src="images/jukenbattle-1.jpg" alt="受験バトルのゲーム画面。教室で2人のキャラクターがポーズで技を出している"></div>
+        <img class="sub-img" src="images/jukenbattle-poses.jpg" alt="技を出すための4つのポーズ一覧">
+      </div>
+      <div>
+        <div class="num">01 — 早稲田大学 人間科学部 インタラクションデザインゼミ</div>
+        <h3>受験バトル<br><small class="h3sub">〜 弱い自分に、打ち勝て 〜</small></h3>
+        <p class="catch">模試じゃない。全身でやる、受験だ。</p>
         <dl>
-          <div><dt>どんなもの？</dt><dd>【例】カメラやセンサーで体の動きを読み取り、その動きでキャラクターを操作するゲームです。</dd></div>
-          <div><dt>なぜ作った？</dt><dd>【あなたの動機をここに】</dd></div>
-          <div><dt>担当したこと</dt><dd>【例】企画、動きの判定プログラム、ゲームデザイン</dd></div>
+          <div><dt>どんなもの？</dt><dd>コントローラーを使わず、<b>体の動きだけで戦う</b>2人協力のゲームです。カメラ（Kinect）が体の関節をリアルタイムで読み取り、「両手を頭に当てる」「両手を前に突き出す」などのポーズをすると技が出ます。敵は、勉強中についサボりたくなる<b>「弱い自分」</b>。60秒でどれだけ高い「偏差値」を稼げるかを競います。</dd></div>
+          <div><dt>遊びの工夫</dt><dd>
+            <ul class="pts">
+              <li>技の名前は受験ネタにしました。「暗記バースト」「集中砲」「基礎安定衝撃波（片足立ち）」「赤本バリア（胸の前で腕をクロス）」</li>
+              <li>2人が同時にバンザイすると、偏差値が2倍になる協力技が出ます</li>
+              <li>結果は模試のように「SSS〜A判定」で表示し、偏差値100以上で「合格」スタンプがもらえます</li>
+            </ul></dd></div>
+          <div><dt>なぜ作った？</dt><dd>【要確認】受験勉強のしんどさや「サボりたい気持ち」を、体を動かして笑いながら倒せる“敵”に変えたかった。受験生に向けたモーションキャプチャーの体験コーナーとして制作しました。</dd></div>
+          <div><dt>担当したこと</dt><dd>【要確認：あなたの担当を教えてください】</dd></div>
         </dl>
-        <div class="stack"><span>【使用技術】</span><span>Unity</span><span>Motion Capture</span></div>
+        <div class="stack"><span>Kinect</span><span>モーションキャプチャー</span><span>ポーズ判定</span><span>【ゲームエンジン名】</span></div>
       </div>
     </article>
 
     <article class="work">
-      <div class="thumb t2"><div><span class="big">🌏</span>ここに画面キャプチャ<small>ツールの操作画面など</small></div></div>
       <div>
-        <div class="num">02 — 東京大学 松尾研究所 AI起業プログラム</div>
-        <h3>ゲームのバグ探しと翻訳を<br>自動化するAI</h3>
-        <p class="catch">人が何百時間もかけていた作業を、AIが肩代わりする。</p>
+        <div class="thumb"><img src="images/localens-1.jpg" alt="日本語版・ドイツ語版・中国語版のメニュー画面。ドイツ語版ではボタンから文字がはみ出し、中国語版では文字化けしている"></div>
+        <img class="sub-img" src="images/localens-2.jpg" alt="日本語では収まっていたボタンの文字が、英語ではみ出している例">
+      </div>
+      <div>
+        <div class="num">02 — 東京大学 松尾研究所 AI起業プログラム（チーム制作）</div>
+        <h3>LOCALENS<br><small class="h3sub">ゲーム開発者のためのデバッグAI</small></h3>
+        <p class="catch">翻訳はAIで安くなった。残ったのは「画面で確かめる」こと。</p>
         <dl>
-          <div><dt>どんなもの？</dt><dd>【例】ゲームを世界中で発売するときに必要な「バグのチェック」と「各国語への翻訳（ローカライズ）」を、AIで自動化する仕組みです。</dd></div>
-          <div><dt>なぜ作った？</dt><dd>【あなたの動機をここに】</dd></div>
-          <div><dt>担当したこと</dt><dd>【例】課題発見、AIの設計、事業プランの作成</dd></div>
+          <div><dt>どんなもの？</dt><dd>ゲームを外国語版にすると、<b>ボタンから文字がはみ出す・途中で切れる・文字化けする・翻訳されずに残る</b>といった「表示崩れ」が起きます。今はこれを、人が全言語・全画面を目で見て探しています。LOCALENSは、翻訳ファイルと画面の情報から<b>文字が表示される大きさを計算して、崩れを自動で見つけ、直し方まで一覧にする</b>ツールです。</dd></div>
+          <div><dt>こだわったこと</dt><dd>
+            <ul class="pts">
+              <li><b>最終判断は人に残す設計</b>：ゲーム開発者にヒアリングすると、全員が「最後は人の目で確かめたい」と答えました。そこで、機械的に見つけられる崩れはAIに任せ、「訳が文脈に合っているか」は人が判断する役割分担にしました</li>
+              <li><b>判定の約9割はAIを使わない計算で行う</b>（目標値）：速く・安く・外部にデータを出さずに検査できます</li>
+              <li><b>3Dゲームの中でも判定できる</b>：文字の四隅に向けて線を飛ばし（Raycast）、画面上で実際に何ピクセルで見えているかを計算して判定します</li>
+              <li>競合18社を調べて立ち位置を整理し、「翻訳1つあたり0.5円」の従量課金モデルまで設計しました</li>
+            </ul></dd></div>
+          <div><dt>担当したこと</dt><dd>【要確認：あなたの担当を教えてください】</dd></div>
         </dl>
-        <div class="stack"><span>【使用技術】</span><span>Python</span><span>LLM</span></div>
+        <div class="stack"><span>Unreal Engine</span><span>幾何計算</span><span>生成AI</span><span>事業設計</span></div>
       </div>
     </article>
 
@@ -217,7 +244,7 @@
       <div class="avatar">写真 or イラスト</div>
       <div>
         <h3>【あなたの名前】</h3>
-        <div class="sub">【〇〇大学 〇〇学部 〇年】</div>
+        <div class="sub">早稲田大学 人間科学部【〇年】</div>
         <p>【自己紹介文】ここには、興味があること、大事にしている考え方、これから挑戦したいことなどを書きます。専門外の人にも伝わる言葉で、3〜5行くらいが読みやすい長さです。</p>
       </div>
     </div>
