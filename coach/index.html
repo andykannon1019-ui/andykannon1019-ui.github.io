@@ -117,6 +117,41 @@
   .stat small { color: var(--muted); font-size: 12px; }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
+  /* 話の中身 */
+  .qa { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .qa .q { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .qa .tx { font-size: 14px; color: var(--muted); background: var(--chip); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; max-height: 140px; overflow: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .ai-panel { margin-top: 18px; padding: 18px; border-radius: 14px; background: var(--chip); }
+  .ai-panel p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .ai-panel a { color: var(--blue); }
+  .keyrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .keyrow input { flex: 1; min-width: 200px; font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+  .keyrow button { padding: 12px 20px; font-size: 15px; }
+  .linkbtn { background: none; color: var(--blue); padding: 0; font-size: 13px; font-weight: 600; text-decoration: underline; }
+  .ai-error { color: var(--bad); font-size: 14px; margin-top: 10px; }
+  .ai-overall { border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; margin: 6px 0 18px; }
+  .ai-overall b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .ai-q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  .ai-q h4 { font-size: 15px; margin-bottom: 12px; }
+  .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 18px; margin-bottom: 14px; }
+  .sc { font-size: 13px; }
+  .sc .dots { display: flex; gap: 3px; margin-top: 3px; }
+  .sc .dots i { width: 100%; height: 6px; border-radius: 3px; background: var(--line); }
+  .sc .dots i.on { background: var(--good); }
+  .sc.low .dots i.on { background: var(--warn); }
+  .verdict { font-size: 14px; background: var(--chip); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .fb { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+  .fb h5 { font-size: 13px; margin-bottom: 4px; }
+  .fb ul { padding-left: 1.2em; font-size: 14px; }
+  .better { border: 1px dashed var(--good); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+  .better b { color: var(--good); display: block; font-size: 13px; margin-bottom: 4px; }
+  .sample-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--warn); color: #fff; padding: 2px 10px; border-radius: 999px; margin-left: 8px; vertical-align: 2px; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; vertical-align: -3px; margin-right: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 860px) { .scores { grid-template-columns: 1fr 1fr; } .fb { grid-template-columns: 1fr; } }
+
   @media (max-width: 860px) {
     .wrap { padding: 0 16px; }
     .intro, .practice, .score-row, .grid2 { grid-template-columns: 1fr; }
@@ -130,7 +165,7 @@
 <header class="top">
   <div class="wrap">
     <div class="logo">面接コーチ<span>.</span></div>
-    <div class="badge-phase">Phase 1：からだの分析</div>
+    <div class="badge-phase">β版：からだ＋話の中身の分析</div>
   </div>
 </header>
 
@@ -138,7 +173,7 @@
 <main id="intro" class="wrap intro">
   <div>
     <h1>面接の<em>「伝わり方」</em>を、<br>AIが見える化する。</h1>
-    <p>カメラに向かって面接の質問に答えるだけ。目線・姿勢・体の揺れ・手の癖・話し方を分析して、練習のたびに振り返りレポートを出します。</p>
+    <p>カメラに向かって面接の質問に答えるだけ。目線・姿勢・体の揺れ・手の癖・話し方を分析し、さらにAIが「結論から話せているか」など話の中身まで評価して、振り返りレポートを出します。</p>
     <label class="opt"><input type="checkbox" id="useSpeech" checked> 話し方も分析する（「えー」の回数・話すスピード）</label>
     <button id="startBtn">カメラを起動して始める</button>
     <div id="loadMsg"></div>
@@ -150,6 +185,7 @@
     <div class="check"><div class="ic">〰️</div><div><b>体の揺れ</b><small>そわそわ動いていないか</small></div></div>
     <div class="check"><div class="ic">✋</div><div><b>手の癖</b><small>顔や髪を触っていないか</small></div></div>
     <div class="check"><div class="ic">🗣</div><div><b>話し方</b><small>「えー」「あのー」の回数、話すスピード</small></div></div>
+    <div class="check"><div class="ic">🧠</div><div><b>話の中身（AI）</b><small>結論ファースト・具体性・構成などを採点し、言い直し例まで提案</small></div></div>
   </div>
 </main>
 
@@ -225,6 +261,13 @@
   </div>
 
   <div class="card" style="margin-bottom:24px">
+    <h3>🧠 話の中身</h3>
+    <div id="qaList"></div>
+    <div class="ai-panel" id="aiPanel"></div>
+    <div id="aiResult"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px">
     <h3>📊 数字で見る</h3>
     <div class="stats" id="rStats"></div>
   </div>
@@ -262,6 +305,7 @@ let calibSamples = [];
 let startTime = 0, lastFrame = 0, qStart = 0;
 let qOrder = [], qIndex = 0, qMarks = [];
 let recog = null, speechOn = false, transcript = "", interim = "";
+let answers = [], segStart = 0;
 
 // 計測データ
 const S = {};
@@ -349,7 +393,7 @@ function beginPractice() {
   showQuestion();
   $("nextBtn").disabled = false; $("endBtn").disabled = false;
   $("recBadge").classList.remove("hidden");
-  transcript = ""; interim = "";
+  transcript = ""; interim = ""; answers = []; segStart = 0;
   if (speechOn) startSpeech();
 }
 
@@ -360,8 +404,16 @@ function showQuestion() {
   $("qText").textContent = QUESTIONS[qOrder[qIndex % qOrder.length]];
 }
 
+function captureAnswer() {
+  const secs = (performance.now() - qStart) / 1000;
+  S.qDurations.push(secs);
+  const full = transcript + interim;
+  answers.push({ q: QUESTIONS[qOrder[qIndex % qOrder.length]], text: full.slice(segStart).trim(), secs });
+  segStart = full.length;
+}
+
 $("nextBtn").onclick = () => {
-  S.qDurations.push((performance.now() - qStart) / 1000);
+  captureAnswer();
   qIndex++;
   showQuestion();
 };
@@ -591,8 +643,8 @@ function speechStats(t) {
 // ---------- レポート ----------
 function endPractice() {
   practicing = false;
+  captureAnswer();
   if (recog) try { recog.stop(); } catch {}
-  S.qDurations.push((performance.now() - qStart) / 1000);
   $("practice").classList.add("hidden");
   $("report").classList.remove("hidden");
   $("recBadge").classList.add("hidden");
@@ -663,6 +715,7 @@ function renderReport() {
   $("rStats").innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join("");
 
   drawTimeline();
+  renderContent();
   saveHistory({ date: new Date().toISOString(), total, gaze, posture, sway, hand, speech, secs: Math.round(S.total) });
 }
 
@@ -701,7 +754,214 @@ function saveHistory(entry) {
 }
 
 // 動作確認用
-window.__coach = { finishCalibration, endPractice, S };
+window.__coach = { finishCalibration, endPractice, S, get answers() { return answers; } };
+
+// ---------- 話の中身 ----------
+const SDK_URL = window.SDK_URL || "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.12.0/+esm";
+const KEY_STORE = "coach-api-key";
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ""; } catch { return ""; } };
+const setKey = (k) => { try { k ? localStorage.setItem(KEY_STORE, k) : localStorage.removeItem(KEY_STORE); } catch {} };
+
+const SCORE_LABELS = [
+  ["conclusion_first", "結論ファースト"],
+  ["answers_question", "質問に答えている"],
+  ["specificity", "具体性"],
+  ["structure", "構成のわかりやすさ"],
+  ["conciseness", "簡潔さ"],
+  ["originality", "あなたらしさ"],
+];
+
+const EVAL_SCHEMA = {
+  type: "object",
+  properties: {
+    overall: { type: "string", description: "練習全体を通した総評（2〜3文）" },
+    top_advice: { type: "string", description: "次の練習で一番意識すべきこと（1文）" },
+    answers: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          index: { type: "integer", description: "回答の番号（入力のQ番号と同じ）" },
+          conclusion_first: { type: "integer", description: "1〜5" },
+          answers_question: { type: "integer", description: "1〜5" },
+          specificity: { type: "integer", description: "1〜5" },
+          structure: { type: "integer", description: "1〜5" },
+          conciseness: { type: "integer", description: "1〜5" },
+          originality: { type: "integer", description: "1〜5" },
+          first_sentence_verdict: { type: "string", description: "最初の一文で結論を言えているかの判定と理由（1〜2文）" },
+          good_points: { type: "array", items: { type: "string" } },
+          improvements: { type: "array", items: { type: "string" } },
+          better_answer: { type: "string", description: "本人が話した事実だけを使った、結論ファーストの言い直し例" },
+        },
+        required: ["index", "conclusion_first", "answers_question", "specificity", "structure", "conciseness", "originality", "first_sentence_verdict", "good_points", "improvements", "better_answer"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["overall", "top_advice", "answers"],
+  additionalProperties: false,
+};
+
+const EVAL_SYSTEM = `あなたは日本の新卒・インターン採用の面接官経験が豊富な、面接練習のコーチです。
+学生が面接の質問に声で答えた内容（音声認識による文字起こし）を読み、話の中身を評価してください。
+
+# 前提
+- 文字起こしは音声認識なので、誤変換・句読点の欠落・言い間違いがあります。それ自体は減点しないでください。
+- 「えー」「あのー」などのつなぎ言葉や話す速さは別の仕組みで評価済みです。ここでは話の中身だけを見てください。
+
+# 採点（各1〜5の整数）
+- conclusion_first（結論ファースト）: 5=最初の一文で質問への答えをはっきり言っている / 3=少し前置きの後に結論が出る / 1=最後まで結論が曖昧
+- answers_question（質問に答えている）: 聞かれたことに正面から答えているか。話がずれていないか
+- specificity（具体性）: 数字・固有名詞・具体的な行動やエピソードがあるか
+- structure（構成のわかりやすさ）: 結論→理由→具体例→まとめ（PREP）のように、聞き手が追いやすい流れか
+- conciseness（簡潔さ）: 同じことの繰り返しや、不要な前置きがないか
+- originality（あなたらしさ）: 他の学生でも言える一般論ではなく、本人ならではの経験や考えが出ているか
+
+# フィードバックの書き方
+- 学生本人に語りかける「です・ます」調で、短く具体的に書いてください。
+- good_points は1〜2個、improvements は1〜3個。
+- better_answer は、本人が話した事実だけを使って結論ファーストに組み立て直した言い直し例です。本人が言っていないエピソードや数字を作ってはいけません。足りない情報は「（ここに具体的な数字）」のように括弧で示してください。60秒程度で話せる長さにしてください。
+- 回答が短すぎて評価が難しい場合も、わかる範囲で採点し、その旨を improvements に書いてください。`;
+
+function quickChips(a) {
+  const chips = [];
+  const t = a.secs;
+  const tc = t < 20 ? "s-warn" : t <= 90 ? "s-good" : "s-bad";
+  chips.push([`⏱ ${fmt(t)}`, tc]);
+  if (a.text) {
+    const n = a.text.replace(/[\s　、。]/g, "").length;
+    chips.push([`${n}文字`, "s-none"]);
+    const hasNum = /[0-9０-９]|[一二三四五六七八九十百千万]+(人|回|年|ヶ月|か月|カ月|件|社|割|倍|%|％|位)/.test(a.text);
+    chips.push([hasNum ? "🔢 数字あり" : "🔢 数字なし", hasNum ? "s-good" : "s-warn"]);
+  }
+  return chips.map(([t, c]) => `<span class="chip ${c}">${esc(t)}</span>`).join("");
+}
+
+function renderContent() {
+  const spoken = answers.filter(a => a.text);
+  $("qaList").innerHTML = answers.length ? answers.map((a, i) => `
+    <div class="qa">
+      <div class="q">Q${i + 1}. ${esc(a.q)}</div>
+      <div class="tx">${a.text ? esc(a.text) : "（音声を拾えませんでした）"}</div>
+      <div class="chips">${quickChips(a)}</div>
+    </div>`).join("") : "";
+  $("aiResult").innerHTML = "";
+  renderAiPanel(spoken.length > 0);
+}
+
+function renderAiPanel(canEval) {
+  const key = getKey();
+  let html = `<p><b>🤖 AI面接官のフィードバック</b><br>「結論から話せているか」「具体的か」などをAIが採点し、言い直し例まで提案します。</p>`;
+  if (!canEval) {
+    html += `<p>${speechOn ? "今回は音声を拾えなかったため、AIの評価はできません。マイクの許可を確認して、もう一度試してください。" : "「話し方も分析する」をオンにして練習すると、AIが話の中身を評価できます。"}</p>`;
+  } else if (key) {
+    html += `<div class="keyrow"><button id="aiRun">AIに評価してもらう</button></div>
+      <p style="margin:10px 0 0"><button class="linkbtn" id="aiForget">保存したAPIキーを削除する</button></p>`;
+  } else {
+    html += `<p>使うには、ご自身のClaude APIキーが必要です（<a href="https://platform.claude.com/" target="_blank" rel="noopener">Claude Console</a>で作成できます）。キーはこのブラウザの中にだけ保存され、AIへの評価の依頼以外には使いません。</p>
+      <div class="keyrow"><input id="aiKey" type="password" placeholder="sk-ant-..." autocomplete="off"><button id="aiRun">保存して評価する</button></div>`;
+  }
+  html += `<p style="margin:12px 0 0"><button class="linkbtn" id="aiSample">APIキーがなくても、評価のサンプルを見る</button></p><div id="aiStatus"></div>`;
+  $("aiPanel").innerHTML = html;
+  $("aiRun") && ($("aiRun").onclick = runAiEval);
+  $("aiForget") && ($("aiForget").onclick = () => { setKey(""); renderAiPanel(canEval); });
+  $("aiSample").onclick = () => { $("aiResult").innerHTML = renderAiResult(SAMPLE.result, SAMPLE.answers, true); $("aiResult").scrollIntoView({ behavior: "smooth", block: "start" }); };
+}
+
+async function runAiEval() {
+  const input = $("aiKey");
+  if (input) {
+    const k = input.value.trim();
+    if (!k) { $("aiStatus").innerHTML = `<div class="ai-error">APIキーを入力してください。</div>`; return; }
+    setKey(k);
+  }
+  const apiKey = getKey() || input?.value.trim();
+  const spoken = answers.map((a, i) => ({ ...a, n: i + 1 })).filter(a => a.text);
+  $("aiRun").disabled = true;
+  $("aiStatus").innerHTML = `<p style="margin:12px 0 0"><span class="spinner"></span>AI面接官が回答を読んでいます…（30秒ほどかかります）</p>`;
+  try {
+    const { default: Anthropic } = await import(SDK_URL);
+    const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+    const body = spoken.map(a => `## Q${a.n}. ${a.q}\n回答時間：${Math.round(a.secs)}秒\n回答（文字起こし）：\n${a.text}`).join("\n\n");
+    const params = {
+      model: "claude-opus-5-5",
+      max_tokens: 16000,
+      output_config: { effort: "medium", format: { type: "json_schema", schema: EVAL_SCHEMA } },
+      system: EVAL_SYSTEM,
+      messages: [{ role: "user", content: `以下の回答を評価してください。\n\n${body}` }],
+    };
+    let response;
+    try {
+      // 安全上の理由でAIが評価を断ったときは、サーバー側で別のモデルに自動で切り替える
+      response = await client.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
+    } catch (err) {
+      if (!(err instanceof Anthropic.BadRequestError && /fallback/i.test(err.message))) throw err;
+      response = await client.messages.create(params);
+    }
+    if (response.stop_reason === "refusal") throw new Error("AIがこの内容の評価を断りました。別の回答で試してください。");
+    if (response.stop_reason === "max_tokens") throw new Error("評価が長くなりすぎて途中で止まりました。質問数を減らして試してください。");
+    const text = response.content.filter(b => b.type === "text").map(b => b.text).join("");
+    const result = JSON.parse(text);
+    $("aiStatus").innerHTML = "";
+    $("aiResult").innerHTML = renderAiResult(result, spoken, false);
+    $("aiResult").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) {
+    console.error(e);
+    let msg = e.message || String(e);
+    if (e.status === 401) { msg = "APIキーが正しくないようです。もう一度入力してください。"; setKey(""); renderAiPanel(true); }
+    else if (e.status === 402 || /credit/i.test(msg)) msg = "APIのクレジット残高が足りないようです。Claude Consoleでクレジットを購入してください。";
+    else if (e.status === 429) msg = "混み合っています。1分ほど待ってからもう一度試してください。";
+    else if (e.status >= 500) msg = "AIのサーバーで一時的なエラーが起きました。少し待ってからもう一度試してください。";
+    else if (e instanceof SyntaxError) msg = "AIの返答を読み取れませんでした。もう一度試してください。";
+    else if (/fetch|network|import/i.test(msg)) msg = "インターネットに接続できませんでした。通信状況を確認してください。";
+    $("aiStatus") && ($("aiStatus").innerHTML = `<div class="ai-error">⚠️ ${esc(msg)}</div>`);
+    $("aiRun") && ($("aiRun").disabled = false);
+  }
+}
+
+function renderAiResult(r, spoken, isSample) {
+  const byIndex = Object.fromEntries((r.answers || []).map(a => [a.index, a]));
+  const blocks = spoken.map(a => {
+    const e = byIndex[a.n]; if (!e) return "";
+    const scores = SCORE_LABELS.map(([k, label]) => {
+      const v = Math.max(1, Math.min(5, Math.round(e[k] || 1)));
+      return `<div class="sc ${v <= 2 ? "low" : ""}"><div>${label} <b>${v}</b>/5</div><div class="dots">${[1,2,3,4,5].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}</div></div>`;
+    }).join("");
+    return `<div class="ai-q">
+      <h4>Q${a.n}. ${esc(a.q)}</h4>
+      ${isSample ? `<div class="tx" style="margin-bottom:12px">${esc(a.text)}</div>` : ""}
+      <div class="scores">${scores}</div>
+      <div class="verdict">🎯 <b>結論ファースト判定：</b>${esc(e.first_sentence_verdict)}</div>
+      <div class="fb">
+        <div><h5>👍 良かったところ</h5><ul>${(e.good_points || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div><h5>🔧 直すとよくなるところ</h5><ul>${(e.improvements || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+      </div>
+      <div class="better"><b>✍️ こう言い直すと伝わりやすい</b>${esc(e.better_answer)}</div>
+    </div>`;
+  }).join("");
+  return `<h3 style="margin-top:22px">🤖 AI面接官のフィードバック${isSample ? '<span class="sample-tag">サンプル</span>' : ""}</h3>
+    <div class="ai-overall"><b>${esc(r.top_advice)}</b>${esc(r.overall)}</div>${blocks}`;
+}
+
+const SAMPLE = {
+  answers: [{
+    n: 1, secs: 84,
+    q: "学生時代に一番力を入れて取り組んだことは何ですか？",
+    text: "えっと、私はテニスサークルに入っていて、2年生のときに新歓の担当になって、最初は先輩たちのやり方をそのまま続けていたんですけど、なかなか人が集まらなくて、それでSNSの発信を変えてみようってなって、練習の動画とかを投稿するようにしたら、たくさんの新入生が来てくれて、すごく盛り上がったので、頑張ってよかったなと思いました。",
+  }],
+  result: {
+    overall: "行動を変えて状況を良くした経験で、題材としては十分に魅力があります。一方で、結論が最後まで出てこず、成果も「たくさん」「盛り上がった」という感想にとどまっているため、聞き手の印象に残りにくくなっています。",
+    top_advice: "最初の一文で「何に力を入れたか」を言い切り、成果を数字で語りましょう。",
+    answers: [{
+      index: 1, conclusion_first: 2, answers_question: 4, specificity: 2, structure: 2, conciseness: 3, originality: 3,
+      first_sentence_verdict: "最初の一文が経緯の説明から始まっており、「何に力を入れたか」がわかるのは話の後半です。",
+      good_points: ["うまくいかない状況で、自分からやり方を変えた行動力が伝わります", "SNSで練習動画を発信するという、具体的な打ち手を言えています"],
+      improvements: ["冒頭で「〇〇に一番力を入れました」と結論から言いましょう", "「たくさんの新入生」を、前の年と比べた人数などの数字に置き換えましょう", "なぜ練習動画が効くと考えたのか、あなたの考えを1つ加えると説得力が増します"],
+      better_answer: "私が学生時代に一番力を入れたのは、テニスサークルの新歓で、SNSの発信を見直して新入生を増やしたことです。2年生で新歓担当になりましたが、先輩のやり方を続けるだけでは人が集まりませんでした。そこで、練習の様子が伝わる動画を投稿するように変えたところ、新入生が（ここに前年との比較の数字）に増えました。この経験から、うまくいかないときは自分からやり方を変えることの大切さを学びました。",
+    }],
+  },
+};
 
 function fmt(s) { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }

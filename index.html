@@ -91,7 +91,10 @@
   .thumb:has(img) { aspect-ratio: auto; }
   .thumb img { width: 100%; height: auto; display: block; }
   .thumb:has(img) { background: #000; }
-  .sub-img { width: 100%; border-radius: 10px; margin-top: 12px; display: block; border: 1px solid var(--line); }
+  .sub-img { width: 100%; border-radius: 10px; display: block; border: 1px solid var(--line); }
+  .work figure { margin-top: 14px; }
+  .work figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  @media (min-width: 761px) { .work > div:first-child { position: sticky; top: 80px; align-self: start; } }
   .h3sub { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 2px; }
   .pts { padding-left: 1.2em; display: grid; gap: 6px; }
   .pts li { font-size: 14.5px; }
@@ -175,7 +178,9 @@
     <article class="work">
       <div>
         <div class="thumb"><img src="images/jukenbattle-1.jpg" alt="受験バトルのゲーム画面。教室で2人のキャラクターがポーズで技を出している"></div>
-        <img class="sub-img" src="images/jukenbattle-poses.jpg" alt="技を出すための4つのポーズ一覧">
+        <figure><img class="sub-img" src="images/jukenbattle-poses.jpg" alt="技を出すための4つのポーズ一覧"><figcaption>このポーズをまねすると技が出る</figcaption></figure>
+        <figure><img class="sub-img" src="images/jukenbattle-rules.jpg" alt="ゲームの全体像。2人で協力して60秒で偏差値を稼ぐ"><figcaption>ゲームの全体像：攻める・守る・協力する</figcaption></figure>
+        <figure><img class="sub-img" src="images/jukenbattle-rank.jpg" alt="結果画面の判定。偏差値に応じてSSSからA以下まで"><figcaption>結果は模試のように判定</figcaption></figure>
       </div>
       <div>
         <div class="num">01 — 早稲田大学 人間科学部 インタラクションデザインゼミ</div>
@@ -199,7 +204,9 @@
     <article class="work">
       <div>
         <div class="thumb"><img src="images/localens-1.jpg" alt="日本語版・ドイツ語版・中国語版のメニュー画面。ドイツ語版ではボタンから文字がはみ出し、中国語版では文字化けしている"></div>
-        <img class="sub-img" src="images/localens-2.jpg" alt="日本語では収まっていたボタンの文字が、英語ではみ出している例">
+        <figure><img class="sub-img" src="images/localens-2.jpg" alt="日本語では収まっていたボタンの文字が、英語ではみ出している例"><figcaption>日本語では収まっていたボタンが、英語ではみ出す</figcaption></figure>
+        <figure><img class="sub-img" src="images/localens-3d.jpg" alt="3D空間の文字の四隅にRaycastを飛ばし、画面上の実サイズを計算している様子"><figcaption>3Dでも、文字の四隅から画面上の大きさを計算して判定</figcaption></figure>
+        <figure><img class="sub-img" src="images/localens-market.jpg" alt="競合18社のポジショニングマップと自動化範囲の比較表"><figcaption>競合18社を調べ、立ち位置を整理</figcaption></figure>
       </div>
       <div>
         <div class="num">02 — 東京大学 松尾研究所 AI起業プログラム（チーム制作）</div>
@@ -221,17 +228,26 @@
     </article>
 
     <article class="work">
-      <div class="thumb t3"><div><span class="big">🎤</span>開発中<small>AI面接練習コーチ</small></div></div>
+      <div>
+        <div class="thumb"><img src="images/coach-ai.jpg" alt="AI面接官のフィードバック画面。結論ファーストなど6項目の採点、良かったところ、直すとよいところ、言い直し例が表示されている"></div>
+        <figure><img class="sub-img" src="images/coach-score.jpg" alt="振り返りレポートの総合点と、目線・姿勢・体の安定・手の癖の点数"><figcaption>目線・姿勢・体の揺れ・手の癖も点数で振り返り</figcaption></figure>
+      </div>
       <div>
         <div class="num">03 — 個人制作（開発中）</div>
         <h3>体の動きまで見てくれる<br>AI面接練習コーチ</h3>
         <p class="catch">面接の「伝わり方」を、AIが見える化する。</p>
         <dl>
-          <div><dt>どんなもの？</dt><dd>カメラに向かって面接の質問に答えると、目線・姿勢・体の揺れ・手の癖・話し方を分析して、振り返りレポートを出すWebアプリです。</dd></div>
+          <div><dt>どんなもの？</dt><dd>カメラに向かって面接の質問に声で答えると、<b>体の伝わり方</b>（目線・姿勢・体の揺れ・手の癖）と<b>話の中身</b>の両方を振り返れるWebアプリです。話の中身は、AI面接官が「結論から話せているか」「具体的か」など6項目で採点し、<b>本人が話した事実だけを使った言い直し例</b>まで提案します。</dd></div>
+          <div><dt>こだわったこと</dt><dd>
+            <ul class="pts">
+              <li><b>カメラ映像は外に送らない</b>：体の分析はすべてブラウザの中で行うので、顔の映像がどこにも送られません</li>
+              <li><b>最初の3秒で「その人の良い姿勢」を覚える</b>：座り方や体格が違っても、本人を基準に判定します</li>
+              <li><b>AIに話を盛らせない</b>：言い直し例では、本人が言っていないエピソードや数字を作らず、足りない部分は「（ここに数字）」と空欄で示します</li>
+            </ul></dd></div>
           <div><dt>なぜ作った？</dt><dd>理由は2つあります。1つは、インターンの選考を受けるなかで、面接練習の相手がいなかったこと。もう1つは研究につなげるためです。研究ではVRを使った面接練習システムを考えていますが、「なぜVRでなければいけないのか」を示すには、まず<b>VRを使わずにどこまでできるか</b>を確かめる必要があります。このアプリは、その比較の土台にもなっています。</dd></div>
           <div><dt>担当したこと</dt><dd>個人制作。企画・設計・開発のすべてを担当しました。開発にはAIコーディングツール（Claude Code）を活用しています。</dd></div>
         </dl>
-        <div class="stack"><span>MediaPipe</span><span>JavaScript</span><span>音声認識</span></div>
+        <div class="stack"><span>MediaPipe</span><span>JavaScript</span><span>音声認識</span><span>Claude API</span></div>
         <div class="links" style="margin-top:18px"><a href="coach/">実際に試してみる ↗</a></div>
       </div>
     </article>
